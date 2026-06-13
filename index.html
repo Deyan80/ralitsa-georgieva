@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ralitsa Georgieva | Ралица Георгиева — Модел</title>
+<meta property="og:title" content="Ralitsa Georgieva — Model & Brand Ambassador">
+<meta property="og:description" content="Лицето на бъдещето в модата. Билборд кампании, рекламни сесии и международни изяви в България, Дубай и Турция.">
+<meta property="og:image" content="ralitsa-share.jpg">
+<meta property="og:type" content="profile">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#faf6f0;
+  --bg-elev:#ffffff;
+  --ink:#1c1a18;
+  --ink-soft:#5a534c;
+  --gold:#b8935a;
+  --gold-soft:#e4d3b8;
+  --line:#e6ddd0;
+  --shadow: 0 20px 60px -20px rgba(28,26,24,0.18);
+  --maxw: 1180px;
+}
+
+:root[data-theme="dark"]{
+  --bg:#15130f;
+  --bg-elev:#1d1b16;
+  --ink:#f4efe6;
+  --ink-soft:#bcb2a4;
+  --gold:#d8b87c;
+  --gold-soft:#3a3326;
+  --line:#332e26;
+  --shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  transition:background .4s ease, color .4s ease;
+  overflow-x:hidden;
+}
+
+.serif{font-family:'Cormorant Garamond',serif;}
+
+/* ===== Top bar ===== */
+.topbar{
+  position:fixed;
+  top:0; left:0; right:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 5vw;
+  background:color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:background .4s ease, border-color .4s ease;
+}
+.topbar .brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  color:var(--ink);
+}
+.topbar .brand .accent{color:var(--gold);font-style:italic;}
+
+.controls{display:flex;gap:10px;}
+.ctrl-btn{
+  font-family:'Inter',sans-serif;
+  font-size:0.72rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  padding:9px 16px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:all .25s ease;
+  white-space:nowrap;
+}
+.ctrl-btn:hover{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:120px 5vw 60px;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+.hero-bg img{
+  width:100%;height:100%;
+  object-fit:cover;
+  object-position:center top;
+  filter:saturate(0.92);
+}
+.hero-bg::after{
+  content:"";
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--bg) 10%, transparent) 0%, color-mix(in srgb, var(--bg) 35%, transparent) 55%, var(--bg) 100%);
+}
+
+.hero-content{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  max-width:900px;
+}
+
+.eyebrow{
+  font-size:0.78rem;
+  letter-spacing:0.35em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:24px;
+  font-weight:500;
+}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:300;
+  font-size:clamp(3.5rem, 12vw, 8.5rem);
+  line-height:0.98;
+  letter-spacing:0.01em;
+}
+.hero-title .latin{
+  display:block;
+  font-style:italic;
+  font-weight:300;
+}
+.hero-title .cyr{
+  display:block;
+  font-weight:600;
+  font-size:0.5em;
+  letter-spacing:0.45em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:14px;
+}
+
+.hero-sub{
+  margin-top:32px;
+  font-size:1.05rem;
+  color:var(--ink-soft);
+  max-width:560px;
+  margin-left:auto;
+  margin-right:auto;
+  font-weight:300;
+}
+
+.scroll-cue{
+  position:absolute;
+  bottom:36px; left:50%;
+  transform:translateX(-50%);
+  font-size:0.7rem;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  z-index:1;
+}
+.scroll-cue::after{
+  content:"";
+  width:1px; height:40px;
+  background:var(--gold);
+  animation:scrollline 2.2s ease-in-out infinite;
+}
+@keyframes scrollline{
+  0%{transform:scaleY(0); transform-origin:top;}
+  50%{transform:scaleY(1); transform-origin:top;}
+  50.01%{transform-origin:bottom;}
+  100%{transform:scaleY(0); transform-origin:bottom;}
+}
+
+/* ===== Section shells ===== */
+section{
+  padding:110px 5vw;
+  max-width:var(--maxw);
+  margin:0 auto;
+}
+.section-head{
+  text-align:center;
+  margin-bottom:64px;
+}
+.section-head .eyebrow{margin-bottom:14px;}
+.section-head h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(2.2rem, 5vw, 3.6rem);
+  letter-spacing:0.02em;
+}
+.section-head h2 i{font-style:italic; color:var(--gold);}
+
+/* ===== About ===== */
+.about-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+.about-text p{
+  margin-bottom:20px;
+  font-size:1.02rem;
+  color:var(--ink-soft);
+  font-weight:300;
+}
+.about-text p:first-of-type{
+  font-size:1.25rem;
+  color:var(--ink);
+  font-weight:400;
+}
+.about-img{
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.about-img img{
+  width:100%;
+  display:block;
+  aspect-ratio:4/5;
+  object-fit:cover;
+}
+
+.facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:48px;
+  border-top:1px solid var(--line);
+  padding-top:40px;
+}
+.fact b{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;
+  font-weight:500;
+  color:var(--gold);
+}
+.fact span{
+  font-size:0.8rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+/* ===== Gallery — Lookbook ===== */
+.lookbook{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.look-item{
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  position:relative;
+}
+.look-item img{
+  width:100%;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  display:block;
+  transition:transform .6s ease;
+}
+.look-item:hover img{transform:scale(1.04);}
+.look-item .cap{
+  position:absolute; bottom:0; left:0; right:0;
+  padding:18px 16px;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,0.65));
+  color:#fff;
+  font-size:0.78rem;
+  letter-spacing:0.08em;
+  opacity:0;
+  transform:translateY(8px);
+  transition:all .35s ease;
+}
+.look-item:hover .cap{opacity:1; transform:translateY(0);}
+
+/* ===== Editorial wide section ===== */
+.editorial{
+  display:flex;
+  flex-direction:column;
+  gap:60px;
+}
+.editorial-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+}
+.wide-img{
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.wide-img img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+}
+.editorial-cap{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.3rem;
+  color:var(--ink-soft);
+  max-width:680px;
+  margin:0 auto;
+}
+
+/* ===== Campaign stats / experience ===== */
+.exp-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:40px;
+}
+.exp-card{
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:40px;
+  transition:border-color .3s ease, transform .3s ease;
+}
+.exp-card:hover{border-color:var(--gold); transform:translateY(-4px);}
+.exp-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;
+  font-weight:500;
+  margin-bottom:14px;
+  color:var(--gold);
+}
+.exp-card p{
+  color:var(--ink-soft);
+  font-size:0.95rem;
+  font-weight:300;
+}
+
+.locations{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:48px;
+  flex-wrap:wrap;
+}
+.loc-tag{
+  font-size:0.78rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 22px;
+  color:var(--ink-soft);
+}
+.loc-tag.gold{border-color:var(--gold); color:var(--gold);}
+
+/* ===== Share / FB section ===== */
+.share-section{
+  text-align:center;
+}
+.share-card{
+  max-width:520px;
+  margin:0 auto;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+}
+.share-card img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+}
+.share-card-body{padding:28px;}
+.share-card-body h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;
+  margin-bottom:8px;
+}
+.share-card-body p{
+  font-size:0.9rem;
+  color:var(--ink-soft);
+  margin-bottom:20px;
+}
+.fb-share-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:var(--ink);
+  color:var(--bg);
+  border:none;
+  padding:13px 28px;
+  border-radius:999px;
+  font-size:0.8rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  transition:opacity .25s ease;
+}
+.fb-share-btn:hover{opacity:0.8;}
+
+/* ===== Contact ===== */
+.contact-section{
+  text-align:center;
+}
+.contact-card{
+  max-width:560px;
+  margin:0 auto;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:50px 40px;
+  box-shadow:var(--shadow);
+}
+.contact-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;
+  font-weight:500;
+  margin-bottom:6px;
+}
+.contact-role{
+  font-size:0.8rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:32px;
+}
+.contact-list{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.contact-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 0;
+  border-top:1px solid var(--line);
+  font-size:0.95rem;
+}
+.contact-row span:first-child{
+  color:var(--ink-soft);
+  font-size:0.78rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+}
+.contact-row a{
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:500;
+  transition:color .25s ease;
+}
+.contact-row a:hover{color:var(--gold);}
+
+/* ===== Music player ===== */
+.music-player{
+  position:fixed;
+  bottom:24px; right:24px;
+  z-index:999;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--bg-elev);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 18px 10px 10px;
+  box-shadow:var(--shadow);
+}
+.music-toggle{
+  width:38px; height:38px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:1rem;
+  flex-shrink:0;
+}
+.music-info{
+  font-size:0.72rem;
+  letter-spacing:0.08em;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  overflow:hidden;
+  max-width:140px;
+}
+.eq{
+  display:flex;
+  gap:3px;
+  align-items:flex-end;
+  height:14px;
+}
+.eq span{
+  width:3px;
+  background:var(--gold);
+  border-radius:2px;
+  animation:eq 1s ease-in-out infinite;
+}
+.eq span:nth-child(1){height:6px; animation-delay:0s;}
+.eq span:nth-child(2){height:14px; animation-delay:0.2s;}
+.eq span:nth-child(3){height:9px; animation-delay:0.4s;}
+.eq span:nth-child(4){height:12px; animation-delay:0.1s;}
+.music-player.paused .eq span{animation-play-state:paused; opacity:0.3;}
+@keyframes eq{
+  0%,100%{transform:scaleY(0.4);}
+  50%{transform:scaleY(1);}
+}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;
+  padding:50px 5vw 70px;
+  border-top:1px solid var(--line);
+  margin-top:40px;
+}
+footer .footer-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;
+  font-style:italic;
+  margin-bottom:10px;
+}
+footer .footer-year{
+  font-size:0.78rem;
+  letter-spacing:0.2em;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+}
+
+/* ===== Lightbox ===== */
+.lightbox{
+  position:fixed;
+  inset:0;
+  background:rgba(10,9,8,0.92);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s ease;
+  padding:5vw;
+}
+.lightbox.active{opacity:1; visibility:visible;}
+.lightbox img{
+  max-width:100%;
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:4px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+.lightbox-close{
+  position:absolute;
+  top:28px; right:32px;
+  background:none;
+  border:1px solid rgba(255,255,255,0.3);
+  color:#fff;
+  width:42px; height:42px;
+  border-radius:50%;
+  font-size:1.2rem;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.lightbox-close:hover{border-color:var(--gold); color:var(--gold);}
+
+/* ===== Reveal animation ===== */
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity .8s ease, transform .8s ease;
+}
+.reveal.visible{opacity:1; transform:translateY(0);}
+
+/* ===== Responsive ===== */
+@media (max-width: 980px){
+  .about-grid{grid-template-columns:1fr; gap:36px;}
+  .about-img{order:-1;}
+  .lookbook{grid-template-columns:repeat(2,1fr);}
+  .exp-grid{grid-template-columns:1fr; gap:24px;}
+  .facts{grid-template-columns:repeat(3,1fr); gap:14px;}
+  .fact b{font-size:1.8rem;}
+}
+
+@media (max-width: 600px){
+  .topbar{padding:16px 5vw;}
+  .topbar .brand{font-size:1.05rem;}
+  .ctrl-btn{padding:8px 12px; font-size:0.65rem;}
+  section{padding:80px 6vw;}
+  .lookbook{grid-template-columns:repeat(2,1fr); gap:10px;}
+  .facts{grid-template-columns:1fr; gap:24px; text-align:center;}
+  .music-player{right:14px; bottom:14px; padding:8px 14px 8px 8px;}
+  .music-info{max-width:90px; font-size:0.65rem;}
+  .contact-card{padding:40px 24px;}
+  .contact-row{flex-direction:column; align-items:flex-start; gap:6px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+
+[data-lang="en"] .lang-bg{display:none;}
+[data-lang="bg"] .lang-en{display:none;}
+</style>
+</head>
+<body data-theme="light" data-lang="bg">
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="brand">RALITSA <span class="accent">Georgieva</span></div>
+  <div class="controls">
+    <button class="ctrl-btn" id="themeToggle" aria-label="Смяна на тема">
+      <span class="lang-bg">Тъмен режим</span><span class="lang-en">Dark mode</span>
+    </button>
+    <button class="ctrl-btn" id="langToggle" aria-label="Смяна на език">
+      <span class="lang-bg">EN</span><span class="lang-en">BG</span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding-top:0;">
+  <div class="hero-bg"><img src="ralitsa-01.jpg" alt="Ралица Георгиева"></div>
+  <div class="hero-content">
+    <div class="eyebrow lang-bg">Модел · Лице на бъдещето</div>
+    <div class="eyebrow lang-en">Model · The Face of Tomorrow</div>
+    <h1 class="hero-title">
+      <span class="latin">Ralitsa</span>
+      <span class="cyr">Georgieva</span>
+    </h1>
+    <p class="hero-sub lang-bg">
+      Елегантност без усилие, присъствие, което се помни. От подиумите на София до кампаниите в Дубай и Истанбул — Ралица носи модата с увереност, която не може да бъде научена.
+    </p>
+    <p class="hero-sub lang-en">
+      Effortless elegance, a presence that lingers. From the runways of Sofia to campaigns in Dubai and Istanbul — Ralitsa wears fashion with a confidence that cannot be taught.
+    </p>
+  </div>
+  <div class="scroll-cue">
+    <span class="lang-bg">Разгледай</span><span class="lang-en">Discover</span>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p class="lang-bg">Ралица Георгиева е едно от най-обещаващите лица в българската модна индустрия — съчетание от естествена красота, дисциплина и интелигентност, изградени чрез сериозно образование и международен опит.</p>
+      <p class="lang-en">Ralitsa Georgieva is one of the most promising faces in Bulgarian fashion — a rare blend of natural beauty, discipline and intelligence, shaped by serious education and international experience.</p>
+
+      <p class="lang-bg">На 22 години, базирана в София, тя вече е била лице на водещи български модни брандове и естетични клиники, участвала е в билборд кампании и видео реклами, а портфолиото й включва продуктови, каталожни и имиджови фотосесии в България, Дубай и Турция.</p>
+      <p class="lang-en">At 22, based in Sofia, she has already been the face of leading Bulgarian fashion brands and aesthetic clinics, appeared in billboard campaigns and video advertisements, with a portfolio spanning product, catalogue and image campaign shoots across Bulgaria, Dubai and Turkey.</p>
+
+      <p class="lang-bg">Освен пред обектива, Ралица изучава бизнес администрация и работи като маркетинг мениджър за развиващи се компании в сферата на модата и красотата — комбинация от стил и стратегия, която й дава поглед отвъд камерата.</p>
+      <p class="lang-en">Beyond the lens, Ralitsa is studying Business Administration and works as a marketing manager for growing companies in fashion and beauty — a blend of style and strategy that gives her a perspective beyond the camera.</p>
+
+      <div class="facts">
+        <div class="fact">
+          <b>22</b>
+          <span class="lang-bg">Години</span><span class="lang-en">Years old</span>
+        </div>
+        <div class="fact">
+          <b>3</b>
+          <span class="lang-bg">Държави с кампании</span><span class="lang-en">Campaign countries</span>
+        </div>
+        <div class="fact">
+          <b>∞</b>
+          <span class="lang-bg">Потенциал</span><span class="lang-en">Potential</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="ralitsa-02.jpg" alt="Ралица Георгиева — портрет">
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOOKBOOK GALLERY ============ -->
+<section id="lookbook">
+  <div class="section-head reveal">
+    <div class="eyebrow lang-bg">Галерия</div>
+    <div class="eyebrow lang-en">Gallery</div>
+    <h2 class="lang-bg">Модни <i>истории</i></h2>
+    <h2 class="lang-en">Fashion <i>stories</i></h2>
+  </div>
+  <div class="lookbook reveal">
+    <div class="look-item" onclick="openLightbox('ralitsa-03.jpg')">
+      <img src="ralitsa-03.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 1">
+      <div class="cap lang-bg">Елегантност в детайла</div>
+      <div class="cap lang-en">Elegance in detail</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-04.jpg')">
+      <img src="ralitsa-04.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 2">
+      <div class="cap lang-bg">Самочувствие пред обектива</div>
+      <div class="cap lang-en">Confidence before the lens</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-05.jpg')">
+      <img src="ralitsa-05.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 3">
+      <div class="cap lang-bg">Луксозен силует</div>
+      <div class="cap lang-en">A luxurious silhouette</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-06.jpg')">
+      <img src="ralitsa-06.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 4">
+      <div class="cap lang-bg">Естествена красота</div>
+      <div class="cap lang-en">Natural beauty</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-07.jpg')">
+      <img src="ralitsa-07.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 5">
+      <div class="cap lang-bg">Изящество в движение</div>
+      <div class="cap lang-en">Grace in motion</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-08.jpg')">
+      <img src="ralitsa-08.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 6">
+      <div class="cap lang-bg">Стил без граници</div>
+      <div class="cap lang-en">Style without limits</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-09.jpg')">
+      <img src="ralitsa-09.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 7">
+      <div class="cap lang-bg">Класика преоткрита</div>
+      <div class="cap lang-en">Classic, reimagined</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-10.jpg')">
+      <img src="ralitsa-10.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 8">
+      <div class="cap lang-bg">Магията на светлината</div>
+      <div class="cap lang-en">The magic of light</div>
+    </div>
+    <div class="look-item" onclick="openLightbox('ralitsa-11.jpg')">
+      <img src="ralitsa-11.jpg" loading="lazy" alt="Ралица Георгиева - модна снимка 9">
+      <div class="cap lang-bg">Бъдеще, изпълнено с блясък</div>
+      <div class="cap lang-en">A future full of brilliance</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITORIAL WIDE ============ -->
+<section id="editorial">
+  <div class="section-head reveal">
+    <div class="eyebrow lang-bg">Кампании</div>
+    <div class="eyebrow lang-en">Campaigns</div>
+    <h2 class="lang-bg">Зад <i>кадър</i></h2>
+    <h2 class="lang-en">Behind the <i>scenes</i></h2>
+  </div>
+  <div class="editorial">
+    <div class="editorial-row reveal">
+      <div class="wide-img"><img src="ralitsa-12.jpg" loading="lazy" alt="Ралица Георгиева - широка снимка 1"></div>
+      <p class="editorial-cap lang-bg">„Всяка кампания е нова история — и аз обичам да я разказвам.“</p>
+      <p class="editorial-cap lang-en">"Every campaign is a new story — and I love telling it."</p>
+    </div>
+    <div class="editorial-row reveal">
+      <div class="wide-img"><img src="ralitsa-13.jpg" loading="lazy" alt="Ралица Георгиева - широка снимка 2"></div>
+    </div>
+    <div class="editorial-row reveal">
+      <div class="wide-img"><img src="ralitsa-14.jpg" loading="lazy" alt="Ралица Георгиева - широка снимка 3"></div>
+      <p class="editorial-cap lang-bg">От билбордовете на София до подиумите в Дубай.</p>
+      <p class="editorial-cap lang-en">From the billboards of Sofia to the runways of Dubai.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="section-head reveal">
+    <div class="eyebrow lang-bg">Опит</div>
+    <div class="eyebrow lang-en">Experience</div>
+    <h2 class="lang-bg">Професионален <i>път</i></h2>
+    <h2 class="lang-en">Professional <i>journey</i></h2>
+  </div>
+  <div class="exp-grid reveal">
+    <div class="exp-card">
+      <h3 class="lang-bg">Билборд & видео кампании</h3>
+      <h3 class="lang-en">Billboard & video campaigns</h3>
+      <p class="lang-bg">Лице на водещи български модни брандове и естетични клиники, с присъствие в национални рекламни кампании.</p>
+      <p class="lang-en">The face of leading Bulgarian fashion brands and aesthetic clinics, featured in national advertising campaigns.</p>
+    </div>
+    <div class="exp-card">
+      <h3 class="lang-bg">Продуктови и каталожни сесии</h3>
+      <h3 class="lang-en">Product & catalogue shoots</h3>
+      <p class="lang-bg">Богато портфолио от комерсиални проекти, продуктови фотосесии и имиджови рекламни кампании.</p>
+      <p class="lang-en">A rich portfolio of commercial projects, product photoshoots and image advertising campaigns.</p>
+    </div>
+    <div class="exp-card">
+      <h3 class="lang-bg">Международни изяви</h3>
+      <h3 class="lang-en">International appearances</h3>
+      <p class="lang-bg">Рекламни кампании отвъд границите на България — в Дубай и Турция, с поглед към нови международни пазари.</p>
+      <p class="lang-en">Advertising campaigns beyond Bulgaria — in Dubai and Turkey, with an eye toward new international markets.</p>
+    </div>
+    <div class="exp-card">
+      <h3 class="lang-bg">Маркетинг & стратегия</h3>
+      <h3 class="lang-en">Marketing & strategy</h3>
+      <p class="lang-bg">Маркетинг мениджър на утвърдени и новоразвиващи се бизнеси в модата и красотата — стил, подплатен със стратегия.</p>
+      <p class="lang-en">Marketing manager for established and emerging fashion and beauty businesses — style backed by strategy.</p>
+    </div>
+  </div>
+  <div class="locations reveal">
+    <span class="loc-tag gold">Sofia</span>
+    <span class="loc-tag">Dubai</span>
+    <span class="loc-tag">Türkiye</span>
+  </div>
+</section>
+
+<!-- ============ SHARE ============ -->
+<section id="share" class="share-section">
+  <div class="section-head reveal">
+    <div class="eyebrow lang-bg">Споделяне</div>
+    <div class="eyebrow lang-en">Share</div>
+    <h2 class="lang-bg">Сподели <i>историята</i></h2>
+    <h2 class="lang-en">Share the <i>story</i></h2>
+  </div>
+  <div class="share-card reveal">
+    <img src="ralitsa-share.jpg" alt="Ралица Георгиева - снимка за споделяне">
+    <div class="share-card-body">
+      <h3 class="lang-bg">Ралица Георгиева</h3>
+      <h3 class="lang-en">Ralitsa Georgieva</h3>
+      <p class="lang-bg">Открий нейния път, кампаниите и визията за бъдещето.</p>
+      <p class="lang-en">Discover her journey, campaigns and vision for the future.</p>
+      <a class="fb-share-btn" target="_blank" rel="noopener"
+         href="https://www.facebook.com/sharer/sharer.php?u=https://YOUR-USERNAME.github.io/YOUR-REPO/">
+        <span class="lang-bg">Сподели във Facebook</span>
+        <span class="lang-en">Share on Facebook</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact-section">
+  <div class="section-head reveal">
+    <div class="eyebrow lang-bg">Контакти</div>
+    <div class="eyebrow lang-en">Contact</div>
+    <h2 class="lang-bg">Да се <i>свържем</i></h2>
+    <h2 class="lang-en">Let's <i>connect</i></h2>
+  </div>
+  <div class="contact-card reveal">
+    <div class="contact-name">Ralitsa Georgieva</div>
+    <div class="contact-role">
+      <span class="lang-bg">Модел · Маркетинг мениджър</span>
+      <span class="lang-en">Model · Marketing Manager</span>
+    </div>
+    <div class="contact-list">
+      <div class="contact-row">
+        <span>Email</span>
+        <a href="mailto:ralitsaggeorgieva1@abv.bg">ralitsaggeorgieva1@abv.bg</a>
+      </div>
+      <div class="contact-row">
+        <span>Email</span>
+        <a href="mailto:ralitsaggeorgieva1@yahoo.com">ralitsaggeorgieva1@yahoo.com</a>
+      </div>
+      <div class="contact-row">
+        <span>Instagram</span>
+        <a href="https://instagram.com/ralitsaggeorgieva" target="_blank" rel="noopener">@ralitsaggeorgieva</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-name">Ralitsa Georgieva</div>
+  <div class="footer-year">© 2026</div>
+</footer>
+
+<!-- ============ MUSIC PLAYER ============ -->
+<div class="music-player paused" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" aria-label="Play/Pause music">▶</button>
+  <div class="music-info">
+    <div class="eq"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <audio id="bgAudio" loop preload="none">
+    <source src="ralitsa-theme.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Затвори">✕</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script>
+// THEME TOGGLE
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+function setTheme(t){
+  root.setAttribute('data-theme', t);
+  localStorage.setItem('ralitsa-theme', t);
+}
+const savedTheme = localStorage.getItem('ralitsa-theme');
+if(savedTheme) setTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  const current = root.getAttribute('data-theme') || 'light';
+  setTheme(current === 'light' ? 'dark' : 'light');
+});
+
+// LANGUAGE TOGGLE
+const body = document.body;
+const langBtn = document.getElementById('langToggle');
+function setLang(l){
+  body.setAttribute('data-lang', l);
+  localStorage.setItem('ralitsa-lang', l);
+}
+const savedLang = localStorage.getItem('ralitsa-lang');
+if(savedLang) setLang(savedLang);
+langBtn.addEventListener('click', () => {
+  const current = body.getAttribute('data-lang') || 'bg';
+  setLang(current === 'bg' ? 'en' : 'bg');
+});
+
+// LIGHTBOX
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+function openLightbox(src){
+  lightboxImg.src = src;
+  lightbox.classList.add('active');
+}
+document.getElementById('lightboxClose').addEventListener('click', () => {
+  lightbox.classList.remove('active');
+});
+lightbox.addEventListener('click', (e) => {
+  if(e.target === lightbox) lightbox.classList.remove('active');
+});
+
+// MUSIC PLAYER
+const audio = document.getElementById('bgAudio');
+const musicToggle = document.getElementById('musicToggle');
+const musicPlayer = document.getElementById('musicPlayer');
+musicToggle.addEventListener('click', () => {
+  if(audio.paused){
+    audio.play().catch(()=>{});
+    musicToggle.textContent = '❚❚';
+    musicPlayer.classList.remove('paused');
+  } else {
+    audio.pause();
+    musicToggle.textContent = '▶';
+    musicPlayer.classList.add('paused');
+  }
+});
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
